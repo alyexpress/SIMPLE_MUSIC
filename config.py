@@ -1,0 +1,17 @@
+from os.path import join
+
+
+# BASIC SITE CONFIGURATE
+SECRET_KEY = "VaLen3n"
+DEBUG = True
+
+# SERVER CONFIGURATE
+HOST = "0.0.0.0"
+PORT = 8080
+
+# DIRECTORIES CONFIGURATE
+TEMPLATES_DIR = "templates"
+STATIC_DIR = "static"
+
+MUSIC_DIR = join(STATIC_DIR, "music")
+COVER_DIR = join(STATIC_DIR, "cover")
