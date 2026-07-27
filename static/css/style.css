@@ -1,0 +1,29 @@
+.bottom-fixed-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #e3e3e3;
+    padding: 15px 0;
+    z-index: 10;
+}
+
+.bottom-fixed-bar > a {
+    text-decoration: none;
+    color: #6e6e6e;
+    display: block;
+    background-color: white;
+    padding: 8px 25px;
+    border-radius: 12px;
+}
+.link {
+    text-decoration: none;
+    color: #6e6e6e;
+    display: block;
+    background-color: white;
+    padding: 8px 25px;
+    border-radius: 12px;
+}

@@ -9,9 +9,19 @@ app = Flask(import_name=__name__,
 app.secret_key = SECRET_KEY
 
 
-@app.route("/")
-def index():
-    pass
+@app.route('/')
+def home():
+    return render_template('index.html')
+
+
+@app.route('/search')
+def search():
+    return render_template('search.html')
+
+
+@app.route('/like')
+def like():
+    return render_template('like.html')
 
 
 if __name__ == "__main__":

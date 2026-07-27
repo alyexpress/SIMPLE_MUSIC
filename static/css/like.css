@@ -1,0 +1,67 @@
+html , body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+/*.link {*/
+/*    text-decoration: none;*/
+/*    color: #6e6e6e;*/
+/*    display: block;*/
+/*    background-color: white;*/
+/*    padding: 8px 25px;*/
+/*    border-radius: 12px;*/
+/*}*/
+.playlist {
+    display: flex;
+    width: 100%;
+    border-bottom: 2px solid #d3d3d3;
+}
+.headline {
+    font-family: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif, serif;
+    margin: 20px 10px;
+    line-height: 40px;
+}
+.name-playlist {
+    font-family: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif, serif;
+    margin: 25px 0 0 10px;
+    font-size: 25px;
+    color: #4e4e4e;
+}
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+ul > li > img {
+    padding: 10px 0 0 10px;
+    width: 60px;
+    height: 60px;
+}
+ul > li > button {
+    height: 80px;
+    border: none;
+    margin: 0 10px 10px 10px;
+    width: 95%;
+    display: flex;
+}
+.song-info {
+    padding-left: 15px;
+}
+.song-name, .song-author {
+    display: block;
+    text-align: left;
+    font-family: "Arial", serif;
+}
+.song-name {
+    padding-top: 20px;
+    font-size: 15px;
+    font-weight: 700;
+}
+.song-author {
+    padding-top: 5px;
+}
+.like {
+    height: calc(100% - 147px);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
