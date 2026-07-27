@@ -50,3 +50,38 @@ class HitmoNet:
                         if band is not None else None),
             "text": text.text if text is not None else None
         })
+
+    def tracks_by_name(self, name:str, limit:int=None) -> Response:
+
+        # Get response from requests library
+        request = name.replace(" ", "%20") + "?type=tracks"
+        response = get(f"{self.URL}/search/{request}")
+        if response.status_code != 200:
+            return Response(response.status_code)
+
+        # Get needed data from requests response
+        soup = BeautifulSoup(response.text, "html.parser")
+        tracks  = soup.select("li > .__adv_list_track")
+        search_data = []
+
+        # Processing data from each track
+        for track in tracks if limit is None else tracks[0:limit]:
+            cover = track.select_one("img")
+            name = track.select_one("a.__adv_name")
+            band = track.select_one("a.__adv_artist")
+            duration = track.select_one("span.__adv_duration")
+            search_data.append({
+                "cover": cover["src"] if cover is not None else None,
+                "name": name.text.strip() if name is not None else None,
+                "band": band.text.strip() if band is not None else None,
+                "duration": duration.text.strip() if duration is not None else None,
+                "id": int(name["href"].split("/")[-1]) if name is not None else None,
+                "band_id": int(band["href"].split("/")[-1]) if band is not None else None
+            })
+
+        # Return grouping data by Response class
+        return Response(200, {
+            "tracks": search_data,
+            "count": len(search_data)
+        })
+
